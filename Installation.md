@@ -2,28 +2,40 @@
 Thanks for taking the time to read Tiger's usage guide! Below you will find some information to assist in using Tiger's DiffSinger models.
 
 ## 🌈 Installation 🌈
-Download the [voice library]() and [vocoder dependency file]() here! Both of these need to be installed.
+Download the [voice library](https://drive.google.com/file/d/1gZC0_fbW6hLHsbSd4xyUL5qOicy7NYk5/view?usp=sharing) and [vocoder dependency file](https://drive.google.com/file/d/12g7ZGIjnJO-hhUNgydv1s80_LEm-x8tY/view?usp=sharing) here! (google drive links) Both of these need to be installed.
 
 To install Tiger, simply drag and drop the `TIGER_DS_b03.zip` and `tgm_hifigan_b01.oudep` files into OpenUTAU. Accept any windows that open up. `TIGER_DS_b03.zip` contains the voicebank, and `tgm_hifigan_b01.oudep` is the current workaround to use a custom vocoder until OpenUTAU is updated for singer-specific vocoder support.
 
 If you get errors regarding the vocoder, ensure you have installed `tgm_hifigan_b01.oudep`.
 
+## ❓ Known Issues ❓ 
+* The current `dsdict` is not perfectly optimized, so you may need to do some phonetic editing.
+* `tr` and `dr` are lacking data in the voice bank overall, so you may still get better results using `ch r` and `jh r` respectively.
+* I'm aware that the vocal modes don't sound very different, I have spent hours trying to fix them. Going to put more effort into this soon! I believe it's an issue with how the acoustic model was trained.
+
 ## 🎵 OpenUTAU Usage 🎵
 This voicebank is meant to be used in `OpenUTAU`, and should be propely configured upon using for the first time. However, there are a few different options to choose from to change the way you use Tiger!
 ### 🔤 Supported Phonemizers 🔤
-#### DIFFS EN X
-By default, Tiger will produce the best results with the `DIFFS EN X` phonemizer, which is a phonemizer I contributed to OpenUTAU that utilizes the `[ax]` and `[dx]` phonemes for more accurate American English. This phonemizer reads from `dsdict-enx.yaml` in the main folder, as well as in `dsdur` and `dspitch`.
-To overwrite the lyrics typed in each note, you can add `[]` after the lyrics and include phonemes between the brackets. For example: `cut[k ax t]`.
-#### DIFFS
-If you would like to do **phonetic only input** (bypass the `[]` requirement), you can use the basic `DIFFS` phonemizer. An added bonus to this mode is the ability to read a phoneme table for Japanese Hiragana from `dsdict.yaml`.
+#### ~DIFFS EN X~ **NOT IMPLEMENTED YET!!**
+
+I'm still waiting for `DIFFS EN X` to be implemented into OpenUTAU, so until then, use `DIFFS EN` for English. The included `dsdict.yaml` accounts for many instances of where the `DIFFS EN X` would alter pronunciation.
+
+~By default, Tiger will produce the best results with the `DIFFS EN X` phonemizer, which is a phonemizer I contributed to OpenUTAU that utilizes the `[ax]` and `[dx]` phonemes for more accurate American English. This phonemizer reads from `dsdict-enx.yaml` in the main folder, as well as in `dsdur` and `dspitch`.
+To overwrite the lyrics typed in each note, you can add `[]` after the lyrics and include phonemes between the brackets. For example: `cut[k ax t]`.~
 #### DIFFS EN
 The `DIFFS EN` phonemizer is supported, but not by Tiger officially, and will simply use the estimated output from the `ArpabetG2p`. (Not Recommended)<br>
+#### DIFFS
+If you would like to do **phonetic only input** (bypass the `[]` requirement), you can use the basic `DIFFS` phonemizer. An added bonus to this mode is the ability to read a phoneme table for Japanese Hiragana from `dsdict.yaml`.
 ### 📢 Custom Vocoder 📢
-Tiger works better with the hifi-gan vocoder released by [fish-diffusion](https://github.com/fishaudio/fish-diffusion/releases/tag/v2.0.0), however if you prefer the sound of the standard ```nsf-hifigan``` vocoder, you can change the line in `dsconfig.yaml` starting with vocoder to: `vocoder: nsf-hifigan`
+TIGER utilizes a custom vocoder fine-tuned from nsf-hifigan. You'll get the best results from this vocoder, but if you'd like to try the standard one for other DiffSinger voices, please change `vocoder:` in `dsconfig.yaml` to `nsf_hifigan`. (Again, this is not recommended)
 ### 📝 Optimizing OpenUTAU 📝
 By default, OpenUTAU will configure your preferences to render DiffSinger voices on CPU, but I recommend switching to GPU rendering to optimize speed and make using OpenUTAU a more enjoyable experience. To do so, in the preferences menu change the following:
 ```yaml
-put stuff here when you get home
+Rendering:
+  Machine Learning Runner: directml
+  GPU: Your GPU, for example mine is "[0] NVIDIA GeForce RTX 3070"
+  DiffSinger Render Speedup: 50 for usage, 5-10 for rendering.
+  DiffSinger Render Depth: 400
 ```
 ### 🖌️ Voice Modes 🖌️
 Tiger can use 5 different voice modes currently, here's a quick rundown of each. [This page](link) has more information on each voice mode.<br>
@@ -74,6 +86,8 @@ If you run into any issues using Tiger, reach out to me here via the [issues](ht
   | | | y | yes [***y*** eh s] |
   | | | z | zoo [***z*** uw] |
   | | | zh | asia [ey ***zh*** ah] |
+  | | | tr | truck [***tr*** ah k] |
+  | | | dr | dress [***dr*** eh s] |
   
   <sup>1</sup>: [ao] is a multiuse phoneme dependant on context. Preceeding [l], it makes "all", but preceeding [r], it makes "or".<br>
   <sup>2</sup>: [ax] is a schwa, which is another multiuse phoneme dependant on context. It creates [el] when it preceeds [ax l], for example.
@@ -114,9 +128,5 @@ If you run into any issues using Tiger, reach out to me here via the [issues](ht
    
  </details>
 
-</details>
-
-<details>
-  
 </details>
 
