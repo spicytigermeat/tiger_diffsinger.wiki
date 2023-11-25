@@ -1,1 +1,1 @@
-Welcome to the tiger_diffsinger wiki!
+On this page, you'll find information on how to install, use and edit TIGER's voice!
