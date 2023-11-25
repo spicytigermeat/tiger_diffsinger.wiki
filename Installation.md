@@ -2,7 +2,7 @@
 Thanks for taking the time to read Tiger's usage guide! Below you will find some information to assist in using Tiger's DiffSinger models.
 
 ## 🌈 Installation 🌈
-Download the [voice library](https://drive.google.com/file/d/1gZC0_fbW6hLHsbSd4xyUL5qOicy7NYk5/view?usp=sharing) and [vocoder dependency file](https://drive.google.com/file/d/12g7ZGIjnJO-hhUNgydv1s80_LEm-x8tY/view?usp=sharing) here! (google drive links) Both of these need to be installed.
+Download the [voice library](https://drive.google.com/file/d/1gZC0_fbW6hLHsbSd4xyUL5qOicy7NYk5/view?usp=sharing) and [vocoder dependency file](https://drive.google.com/file/d/1IybOJnvjeKkAPrAZUzR0dt_IOcQAGa12/view?usp=sharing) here! (google drive links) Both of these need to be installed.
 
 To install Tiger, simply drag and drop the `TIGER_DS_b03.zip` and `tgm_hifigan_b01.oudep` files into OpenUTAU. Accept any windows that open up. `TIGER_DS_b03.zip` contains the voicebank, and `tgm_hifigan_b01.oudep` is the current workaround to use a custom vocoder until OpenUTAU is updated for singer-specific vocoder support.
 
