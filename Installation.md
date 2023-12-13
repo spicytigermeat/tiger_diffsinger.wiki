@@ -2,7 +2,7 @@
 Thanks for taking the time to read Tiger's usage guide! Below you will find some information to assist in using Tiger's DiffSinger models.
 
 ## 🌈 Installation 🌈
-Download the [voice library](https://github.com/spicytigermeat/tiger_diffsinger/wiki/Installation) here! Both of these need to be installed.
+Download the [voice library](https://github.com/spicytigermeat/tiger_diffsinger/wiki/Installation) here!
 
 To install Tiger, simply drag and drop the `TIGER_DS_b08.zip` file into OpenUTAU. Accept any windows that open up. `TIGER_DS_b08.zip` contains everything you need to get started!
 
