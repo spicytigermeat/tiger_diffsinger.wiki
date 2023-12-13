@@ -1,17 +1,14 @@
-# :tiger: TIGER DS β :tiger:
+# TIGER DS β
 Thanks for taking the time to read Tiger's usage guide! Below you will find some information to assist in using Tiger's DiffSinger models.
 
 ## 🌈 Installation 🌈
-Download the [voice library](https://drive.google.com/file/d/1gZC0_fbW6hLHsbSd4xyUL5qOicy7NYk5/view?usp=sharing) and [vocoder dependency file](https://drive.google.com/file/d/1IybOJnvjeKkAPrAZUzR0dt_IOcQAGa12/view?usp=sharing) here! (google drive links) Both of these need to be installed.
+Download the [voice library](https://github.com/spicytigermeat/tiger_diffsinger/wiki/Installation) here! Both of these need to be installed.
 
-To install Tiger, simply drag and drop the `TIGER_DS_b03.zip` and `tgm_hifigan_b01.oudep` files into OpenUTAU. Accept any windows that open up. `TIGER_DS_b03.zip` contains the voicebank, and `tgm_hifigan_b01.oudep` is the current workaround to use a custom vocoder until OpenUTAU is updated for singer-specific vocoder support.
-
-If you get errors regarding the vocoder, ensure you have installed `tgm_hifigan_b01.oudep`.
+To install Tiger, simply drag and drop the `TIGER_DS_b08.zip` file into OpenUTAU. Accept any windows that open up. `TIGER_DS_b08.zip` contains everything you need to get started!
 
 ## ❓ Known Issues ❓ 
 * The current `dsdict` is not perfectly optimized, so you may need to do some phonetic editing.
 * `tr` and `dr` are lacking data in the voice bank overall, so you may still get better results using `ch r` and `jh r` respectively.
-* I'm aware that the vocal modes don't sound very different, I have spent hours trying to fix them. Going to put more effort into this soon! I believe it's an issue with how the acoustic model was trained.
 
 ## 🎵 OpenUTAU Usage 🎵
 This voicebank is meant to be used in `OpenUTAU`, and should be propely configured upon using for the first time. However, there are a few different options to choose from to change the way you use Tiger!
@@ -26,8 +23,6 @@ To overwrite the lyrics typed in each note, you can add `[]` after the lyrics an
 The `DIFFS EN` phonemizer is supported, but not by Tiger officially, and will simply use the estimated output from the `ArpabetG2p`. (Not Recommended)<br>
 #### DIFFS
 If you would like to do **phonetic only input** (bypass the `[]` requirement), you can use the basic `DIFFS` phonemizer. An added bonus to this mode is the ability to read a phoneme table for Japanese Hiragana from `dsdict.yaml`.
-### 📢 Custom Vocoder 📢
-TIGER utilizes a custom vocoder fine-tuned from nsf-hifigan. You'll get the best results from this vocoder, but if you'd like to try the standard one for other DiffSinger voices, please change `vocoder:` in `dsconfig.yaml` to `nsf_hifigan`. (Again, this is not recommended)
 ### 📝 Optimizing OpenUTAU 📝
 By default, OpenUTAU will configure your preferences to render DiffSinger voices on CPU, but I recommend switching to GPU rendering to optimize speed and make using OpenUTAU a more enjoyable experience. To do so, in the preferences menu change the following:
 ```yaml
@@ -46,6 +41,8 @@ Tiger can use 5 different voice modes currently, here's a quick rundown of each.
 | 💃 Disco 💃 | is a softer, calmer vocal mode. |
 | 🌩️ Electric 🌩️ | is a strong, shocking vocal mode. |
 | 💿 Vinyl 💿 | is a mature, booming vocal mode. |
+| ❓ Mystic ❓ | is a very soft, whispery vocal mode. |
+| 🌺 Falsetto 🌺 | is a vocal mode focused on high range falsetto. |
 | ✨ Cetera ✨ | contains data for other languages, such as Japanese and Spanish. Closest to Fresh in tone. |
 
 ### ❓ Any issues? ❓
